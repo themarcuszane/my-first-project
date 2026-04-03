@@ -30,11 +30,20 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Project Setup
+        run: |
+          npm run setup
+
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          custom_instructions: |
+            This is UIGen, an AI-powered React component generator built with Next.js 15 and Turbopack.
+            The app uses a virtual in-memory file system, Prisma + SQLite for persistence, and the Vercel AI SDK.
+            Style with Tailwind only. The dev server runs at localhost:3000.
+            Run `npm test` to run tests with Vitest. Run `npm run lint` to lint.
 
           # Optional: Customize the trigger phrase (default: @claude)
           # trigger_phrase: "/claude"
